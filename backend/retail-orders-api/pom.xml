@@ -8,7 +8,7 @@
         <version>4.0.1</version>
         <relativePath/> <!-- lookup parent from repository -->
     </parent>
-    <groupId>com.varejo</groupId>
+    <groupId>com.retail</groupId>
     <artifactId>retail-orders-api</artifactId>
     <version>0.0.1-SNAPSHOT</version>
     <name>retail-orders-api</name>
@@ -37,6 +37,10 @@
         <dependency>
             <groupId>org.springframework.boot</groupId>
             <artifactId>spring-boot-starter-activemq</artifactId>
+        </dependency>
+        <dependency>
+            <groupId>org.apache.activemq</groupId>
+            <artifactId>activemq-broker</artifactId>
         </dependency>
         <dependency>
             <groupId>org.springframework.boot</groupId>

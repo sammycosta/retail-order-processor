@@ -1,4 +1,4 @@
-package com.varejo.retailordersapi;
+package com.retail.retailordersapi;
 
 import org.junit.jupiter.api.Test;
 import org.springframework.boot.test.context.SpringBootTest;

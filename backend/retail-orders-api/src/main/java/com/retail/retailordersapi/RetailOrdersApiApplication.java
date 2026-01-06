@@ -1,4 +1,4 @@
-package com.varejo.retailordersapi;
+package com.retail.retailordersapi;
 
 import org.springframework.boot.SpringApplication;
 import org.springframework.boot.autoconfigure.SpringBootApplication;
