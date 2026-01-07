@@ -1,0 +1,35 @@
+<div class="card p-4 shadow">
+  <h3>New Purchase</h3>
+
+  <form [formGroup]="orderForm" (ngSubmit)="onSubmit()">
+    <div class="mb-3">
+      <label>Customer Name</label>
+      <input type="text" formControlName="customerName" class="form-control" />
+    </div>
+
+    <div class="mb-3">
+      <label>Select Product</label>
+      <select formControlName="productId" class="form-control">
+        <option value="">Choose a product...</option>
+        @for (p of products; track p.id) {
+        <option [value]="p.id">
+          {{ p.name }} - {{ p.price | currency }} (Stock: {{ p.stockQuantity }})
+        </option>
+        }
+      </select>
+    </div>
+
+    <div class="mb-3">
+      <label>Quantity</label>
+      <input type="number" formControlName="quantity" class="form-control" />
+    </div>
+
+    <button type="submit" [disabled]="orderForm.invalid" class="btn btn-primary">
+      Complete Order
+    </button>
+  </form>
+
+  @if (message) {
+  <div class="alert alert-info mt-3">{{ message }}</div>
+  }
+</div>

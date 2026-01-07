@@ -1,59 +1,88 @@
-# RetailApp
+# Retail Order Manager - Frontend
 
-This project was generated using [Angular CLI](https://github.com/angular/angular-cli) version 21.0.4.
+A modern Single Page Application (SPA) built with **Angular 18+** to manage retail orders. This application serves as the client-side interface for an asynchronous backend system, demonstrating patterns like **Reactive Forms** and **Real-time Status Polling**.
 
-## Development server
+## Project Overview
 
-To start a local development server, run:
+This project was designed to simulate a high-throughput retail environment where order processing is decoupled from order placement. The frontend handles immediate user feedback while monitoring background processes (Inventory Checks) via polling.
 
-```bash
-ng serve
-```
+**Key Features**:
 
-Once the server is running, open your browser and navigate to `http://localhost:4200/`. The application will automatically reload whenever you modify any of the source files.
+- **Order Placement**: Robust validation using Reactive Forms.
+- **Live Dashboard**: Auto-refreshing list that tracks order status changes (`PENDING` → `PROCESSED`) without page reloads.
+- **Product Inventory**: Dynamic dropdown fetching real-time stock data.
+- **Modern Angular**: Built entirely with Standalone Components and the new Control Flow syntax (`@if`, `@for`).
 
-## Code scaffolding
+## Tech Stack
 
-Angular CLI includes powerful code scaffolding tools. To generate a new component, run:
+- **Framework**: Angular 17+ (Standalone APIs)
+- **Language**: TypeScript
+- **State/Async**: RxJS (Observables, Interval, SwitchMap, AsyncPipe)
+- **Styling**: Bootstrap 5 (CSS) + SCSS
+- **Forms**: ReactiveFormsModule
 
-```bash
-ng generate component component-name
-```
+## Architecture & Decisions
 
-For a complete list of available schematics (such as `components`, `directives`, or `pipes`), run:
+1. **Standalone Components**
+    The application moves away from NgModule, utilizing the modern Standalone Component architecture for better tree-shaking and simplified boilerplate.
 
-```bash
-ng generate --help
-```
+2. **Async Pipe Pattern**
+    Instead of manually subscribing to Observables in the component class (which can lead to memory leaks), we utilize the | async pipe in the template. This handles subscription and unsubscription automatically.
 
-## Building
+3. **Strategy for Real-Time Updates (Short Polling)**
+    **Current Implementation**: The application uses RxJS Polling (`interval(3000)`) to fetch the latest order statuses every 3 seconds.
 
-To build the project run:
+    - *Why*? It provides a simple and robust way to demonstrate the asynchronous nature of the backend (JMS Queue processing delay) without the complexity of setting up a WebSocket broker for an MVP.
 
-```bash
-ng build
-```
+**Future Improvement**: For a production-grade high-scale scenario, this would be replaced by **WebSockets** (using STOMP over SockJS) to enable server-side push notifications, reducing network overhead.
 
-This will compile your project and store the build artifacts in the `dist/` directory. By default, the production build optimizes your application for performance and speed.
-
-## Running unit tests
-
-To execute unit tests with the [Vitest](https://vitest.dev/) test runner, use the following command:
+## Project Structure
 
 ```bash
-ng test
+src/app
+├── components/
+│   ├── order-form/    # Reactive Form for creating orders
+│   └── order-list/    # Dashboard with auto-refresh logic
+├── models/            # TypeScript Interfaces (DTOs mirrors)
+├── services/          # HTTP Logic (HttpClient injection)
+├── app.ts   # Root layout
+└── app.config.ts      # Global Providers (HttpClient, Router)
 ```
 
-## Running end-to-end tests
+## Getting Started
 
-For end-to-end (e2e) testing, run:
+### Prerequisites
 
-```bash
-ng e2e
-```
+- Node.js (LTS version recommended)
+- Angular CLI (`npm install -g @angular/cli`)
+- The Backend API running on port `8080`.
 
-Angular CLI does not come with an end-to-end testing framework by default. You can choose one that suits your needs.
+### Installation
 
-## Additional Resources
+1. Clone the repository and navigate to the frontend folder:
 
-For more information on using the Angular CLI, including detailed command references, visit the [Angular CLI Overview and Command Reference](https://angular.dev/tools/cli) page.
+    ```bash
+    cd retail-app
+    ```
+
+2. Install dependencies:
+
+   ```bash
+   npm install
+   ```
+
+3. Start the development server:
+
+    ```bash
+    ng serve --open
+    ```
+
+## How to Test the Async Flow
+
+1. Open the application in your browser.
+2. Fill out the **New Purchase** form and click **Complete Order**.
+3. Observe the **Order History** table below.
+
+    - **Initially**: The order appears immediately with a <span style="color:orange">PENDING</span> badge.
+    - **Wait ~5 seconds**: The backend (simulating a legacy system) processes the stock.
+    - **Auto-Update**: The status automatically flips to <span style="color:green">PROCESSED</span> (or <span style="color:red">ERROR</span> if stock is low) without you refreshing the page.

@@ -24,7 +24,7 @@ public class Order {
     private BigDecimal totalAmount;
 
     @Convert(converter = OrderStatusConverter.class)
-    @Column(name = "status_id")
+    @Column(name = "status_id", columnDefinition = "INTEGER")
     private OrderStatus status;
 
 }
