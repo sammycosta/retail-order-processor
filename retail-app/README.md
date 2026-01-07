@@ -1,6 +1,6 @@
 # Retail Order Manager - Frontend
 
-A modern Single Page Application (SPA) built with **Angular 18+** to manage retail orders. This application serves as the client-side interface for an asynchronous backend system, demonstrating patterns like **Reactive Forms** and **Real-time Status Polling**.
+A modern Single Page Application (SPA) built with **Angular 21+** to manage retail orders. This application serves as the client-side interface for an asynchronous backend system, demonstrating patterns like **Reactive Forms** and **Real-time Status Polling**.
 
 ## Project Overview
 
