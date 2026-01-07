@@ -76,7 +76,7 @@ graph LR
 **Steps**
 
 1. Clone the repository.
-2. Navigate to the backend folder.
+2. Navigate to the `backend/retail-orders-api` folder.
 3. Run the application:
 
    ```bash
